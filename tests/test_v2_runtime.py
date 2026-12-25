@@ -14,6 +14,26 @@ from app.models.request import QueryRequest
 
 
 class RenderReadinessTests(unittest.TestCase):
+    def test_query_does_not_log_question_text(self) -> None:
+        question = "Patient-specific detail that must not appear in logs."
+
+        class MissingFile:
+            def is_file(self) -> bool:
+                return False
+
+        async def run_query() -> None:
+            with (
+                patch.object(query_routes.settings, "faiss_index_path", MissingFile()),
+                patch.object(query_routes.settings, "docstore_path", MissingFile()),
+                patch.object(query_routes.settings, "manifest_path", MissingFile()),
+            ):
+                with self.assertLogs(query_routes.logger, level="INFO") as captured:
+                    with self.assertRaises(HTTPException):
+                        await query_routes.query_endpoint(QueryRequest(question=question))
+            self.assertNotIn(question, "\n".join(captured.output))
+
+        asyncio.run(run_query())
+
     def test_query_returns_503_when_private_index_is_missing(self) -> None:
         class MissingFile:
             def is_file(self) -> bool:

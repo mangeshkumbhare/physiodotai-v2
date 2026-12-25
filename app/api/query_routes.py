@@ -45,7 +45,7 @@ def _build_initial_state(question: str) -> dict:
 )
 async def query_endpoint(request: QueryRequest) -> PhysioResponse:
     """Run the PhysioDotAI agent and return a structured response."""
-    logger.info("Received query: %.120s", request.question)
+    logger.info("Received clinical query.")
 
     if not (
         settings.faiss_index_path.is_file()
