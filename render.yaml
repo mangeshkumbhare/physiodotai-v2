@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: physiodotai-v2
+    runtime: docker
+    plan: 1c-2g
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    disk:
+      name: physiodotai-v2-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: LLM_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_CHAT_MODEL
+        value: openai/gpt-oss-120b
+      - key: EMBEDDING_PROVIDER
+        value: ollama
+      - key: OLLAMA_BASE_URL
+        value: http://127.0.0.1:11434/v1
+      - key: OLLAMA_EMBEDDING_MODEL
+        value: nomic-embed-text
+      - key: RERANKER_MODEL
+        value: BAAI/bge-reranker-base
+      - key: FAISS_INDEX_PATH
+        value: /var/data/faiss_index/index.faiss
+      - key: DOCSTORE_PATH
+        value: /var/data/faiss_index/docstore.json
+      - key: MANIFEST_PATH
+        value: /var/data/faiss_index/manifest.json
+      - key: KNOWLEDGE_BASE_DIR
+        value: /var/data/knowledge_base
+      - key: PROCESSED_CHUNKS_DIR
+        value: /var/data/processed_chunks
+      - key: KB_INDEX_UPLOAD_TOKEN
+        generateValue: true

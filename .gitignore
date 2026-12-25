@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+ai_tool_frontend/dist/
+data/faiss_index/
+data/processed_chunks/
+data/raw_pdfs/
+knowledge_base/
+*.db
+*.zip
+*.log
